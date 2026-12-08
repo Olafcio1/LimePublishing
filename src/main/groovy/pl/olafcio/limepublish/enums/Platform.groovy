@@ -1,6 +1,7 @@
 package pl.olafcio.limepublish.enums
 
 import pl.olafcio.limepublish.enums.group.IPlatform
+import pl.olafcio.limepublish.enums.platform.Name
 
 enum Platform implements IPlatform {
     // Mods
@@ -12,10 +13,11 @@ enum Platform implements IPlatform {
     RIFT,
     ORNITHE,
     NILLOADER,
-    LEGACY_FABIC,
-    BTA,
+    @Deprecated(forRemoval = true, since = "v1.3.5") @Name("legacy-fabric") LEGACY_FABIC,
+    LEGACY_FABRIC,
+    @Name("bta-babric") BTA,
     BABRIC,
-    RISUGAMIS_MODLOADER,
+    @Name("modloader") RISUGAMIS_MODLOADER,
     JAVA_AGENT,
 
     // Plugins
@@ -36,5 +38,5 @@ enum Platform implements IPlatform {
     OPTIFINE,
     IRIS,
     CANVAS,
-    VANILLA_SHADER
+    @Name("vanilla") VANILLA_SHADER
 }

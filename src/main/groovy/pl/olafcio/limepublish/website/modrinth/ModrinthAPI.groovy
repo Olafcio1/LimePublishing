@@ -7,6 +7,7 @@ import pl.olafcio.limepublish.ReleaseExtension
 import pl.olafcio.limepublish.enums.Platform
 import pl.olafcio.limepublish.enums.VersionType
 import pl.olafcio.limepublish.enums.extra.extended_platform.ExtendedPlatform
+import pl.olafcio.limepublish.enums.platform.Name
 import pl.olafcio.limepublish.errors.RequestError
 import pl.olafcio.limepublish.util.FormData
 
@@ -39,6 +40,15 @@ class ModrinthAPI {
         this.filetypes = object['filetypes'] as Map<String, Path>
     }
 
+    @Internal
+    private String getPlatformName(Platform platform) {
+        var field = Platform.getDeclaredField(platform.name())
+        if (field.isAnnotationPresent(Name.class))
+            return field.getDeclaredAnnotation(Name.class).value()
+
+        return platform.name().toLowerCase().replace("_", "-")
+    }
+
     void release() {
         var loaders
         var extended
@@ -54,7 +64,7 @@ class ModrinthAPI {
             loaders = this.config.platforms.collect { it.getActualPlatforms() }
                     .flatten()
                     .collect { (Platform) it }
-                    .collect { it.name().toLowerCase().replace("_", "-") }
+                    .collect { getPlatformName(it) }
 
             extended = false
         }
